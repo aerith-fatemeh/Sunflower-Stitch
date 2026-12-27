@@ -1,0 +1,65 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ثبت نام | Sunflower Stitch</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+
+<body class="auth-page auth-register">
+
+    <main class="auth-container">
+
+        <div class="auth-brand">
+
+            <div class="auth-logo">
+                <img src="{% static "images/sunflowe-logo.webp" %}" alt="Sunflower Stitch">
+            </div>
+
+            <h1>Sunflower Stitch</h1>
+            <p>SEWING WITH SUNSHINE</p>
+
+        </div>
+
+        <section class="auth-card">
+
+            <h2 class="auth-heading">ساخت حساب کاربری</h2>
+
+            <p class="auth-description">
+                به خانواده Sunflower Stitch خوش اومدی!
+                اطلاعاتت رو وارد کن تا ثبت‌نامت کامل بشه.
+            </p>
+
+            {% if form.errors %}
+                <div class="auth-error">
+                    لطفاً اطلاعات واردشده رو بررسی کن.
+                </div>
+            {% endif %}
+
+            <form method="POST" class="auth-form">
+
+                {% csrf_token %}
+                {{ form.as_div }}
+
+                <button type="submit" class="auth-button">
+                    ایجاد حساب کاربری
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                قبلاً ثبت‌نام کردی؟
+                <a href="{% url 'login' %}">وارد شو</a>
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
+

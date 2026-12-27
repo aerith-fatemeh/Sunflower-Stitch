@@ -1,0 +1,47 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش اطلاعات حساب</title>
+    <link rel="stylesheet" href="{% static 'css/auth.css' %}">
+</head>
+<body class="auth-page auth-edit">
+
+    <main class="auth-container">
+        <div class="auth-brand">
+            <div class="auth-logo">
+                <img src="{% static "images/sunflowe-logo.webp" %}" alt="Sunflower Stitch">
+            </div>
+            <h1>Sunflower Stitch</h1>
+            <p>حساب کاربری خودت رو به‌روز نگه دار 🌻</p>
+        </div>
+
+        <section class="auth-card">
+            <h2 class="auth-heading">ویرایش اطلاعات حساب</h2>
+            <p class="auth-description">
+                اطلاعات حساب کاربری خودت رو ویرایش کن.
+            </p>
+
+            <form method="POST" class="auth-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit" class="auth-button">
+                    ذخیره تغییرات
+                </button>
+            </form>
+
+            <div class="auth-footer">
+                <a href="{% url 'customer_dashboard' %}">
+                    بازگشت به پنل مشتری
+                </a>
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

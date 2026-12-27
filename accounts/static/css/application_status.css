@@ -1,0 +1,65 @@
+
+/* APPLICATION STATUS */
+
+.status-card {
+    max-width: 520px;
+}
+
+.shop-name {
+    padding: 13px;
+    background: var(--cream);
+
+    border-radius: 10px;
+
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.status-box {
+    padding: 22px;
+    border-radius: 13px;
+
+    text-align: center;
+    line-height: 2;
+}
+
+.status-box h2 {
+    margin-top: 0;
+}
+
+.status-box p {
+    margin-bottom: 0;
+    font-size: 14px;
+}
+
+.pending {
+    background: #FFF5DC;
+    border: 1px solid #F0D38E;
+}
+
+.pending h2 {
+    color: #A87517;
+}
+
+.approved {
+    background: #EEF5E9;
+    border: 1px solid #C8D9BC;
+}
+
+.approved h2 {
+    color: var(--sage-green);
+}
+
+.rejected {
+    background: #FBEFEB;
+    border: 1px solid #EBC9C1;
+}
+
+.rejected h2 {
+    color: var(--soft-red);
+}
+
+.empty {
+    background: var(--cream);
+    border: 1px solid var(--border-color);
+}

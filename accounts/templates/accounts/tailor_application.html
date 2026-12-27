@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>درخواست خیاط شدن</title>
+</head>
+<body>
+
+    <h1>درخواست خیاط شدن</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {{ form.as_p }}
+
+        <button type="submit">
+            ارسال درخواست
+        </button>
+    </form>
+
+</body>
+</html>

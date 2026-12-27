@@ -1,0 +1,457 @@
+
+/* =====================================
+   SUNFLOWER STITCH - AUTH PAGES
+===================================== */
+
+:root {
+    --auth-brown: #2A1A10;
+    --auth-brown-light: #3A2415;
+
+    --auth-gold: #D99A19;
+    --auth-gold-light: #F2B52B;
+
+    --auth-cream: #F8F1DF;
+    --auth-cream-light: #FFFCF4;
+
+    --auth-text: #352419;
+    --auth-muted: #88745F;
+    --auth-border: #E7D4AE;
+}
+
+/* Page */
+
+.auth-page {
+    min-height: 100vh;
+    margin: 0;
+    padding: 55px 20px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    box-sizing: border-box;
+
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(217, 154, 25, 0.12),
+            transparent 38%
+        ),
+        var(--auth-brown);
+
+    font-family: inherit;
+    direction: rtl;
+}
+
+/* Main Container */
+
+.auth-container {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Brand */
+
+.auth-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.auth-logo {
+    width: 88px;
+    height: 88px;
+
+    margin-bottom: 15px;
+
+    border-radius: 50%;
+    overflow: hidden;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--auth-cream);
+    border: 2px solid var(--auth-gold);
+
+    box-shadow:
+        0 0 0 5px rgba(217, 154, 25, 0.10),
+        0 8px 25px rgba(0, 0, 0, 0.25);
+}
+
+.auth-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.auth-brand h1 {
+    margin: 0;
+
+    color: var(--auth-gold-light);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+.auth-brand p {
+    margin: 9px 0 0;
+
+    color: #D7C4A5;
+    font-size: 11px;
+    letter-spacing: 3px;
+    direction: ltr;
+}
+
+/* Auth Card */
+
+.auth-card {
+    width: 100%;
+    max-width: 430px;
+    box-sizing: border-box;
+
+    padding: 42px 38px;
+
+    background: var(--auth-cream);
+    border: 1px solid var(--auth-gold);
+    border-radius: 20px;
+
+    box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.25);
+
+    transition:
+        box-shadow 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.auth-card:hover,
+.auth-card:focus-within {
+    border-color: var(--auth-gold-light);
+
+    box-shadow:
+        0 0 0 1px rgba(242, 181, 43, 0.25),
+        0 0 25px rgba(217, 154, 25, 0.28),
+        0 18px 50px rgba(0, 0, 0, 0.30);
+}
+
+/* Register Card */
+
+.auth-register .auth-card {
+    max-width: 490px;
+    padding: 38px 42px;
+}
+
+/* Heading */
+
+.auth-heading {
+    margin: 0 0 10px;
+
+    color: var(--auth-brown);
+    font-size: 25px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.auth-description {
+    margin: 0 0 30px;
+
+    color: var(--auth-muted);
+    font-size: 13px;
+    line-height: 2;
+    text-align: center;
+}
+
+/* Form */
+
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.auth-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.auth-form label {
+    color: var(--auth-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-form input,
+.auth-form select,
+.auth-form textarea {
+    width: 100%;
+    min-height: 47px;
+    padding: 11px 14px;
+
+    box-sizing: border-box;
+
+    background: var(--auth-cream-light);
+    border: 1px solid var(--auth-border);
+    border-radius: 10px;
+
+    color: var(--auth-text);
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+
+    transition: 0.25s ease;
+}
+
+.auth-form input:hover,
+.auth-form select:hover,
+.auth-form textarea:hover {
+    border-color: #C9A65E;
+}
+
+.auth-form input:focus,
+.auth-form select:focus,
+.auth-form textarea:focus {
+    border-color: var(--auth-gold);
+    background: #FFFFFF;
+
+    box-shadow:
+        0 0 0 3px rgba(217, 154, 25, 0.16);
+}
+
+/* Django Help Text */
+
+.auth-form .helptext {
+    color: var(--auth-muted);
+    font-size: 11px;
+    line-height: 1.9;
+}
+
+.auth-form ul {
+    padding-right: 20px;
+    margin: 3px 0 0;
+
+    color: var(--auth-muted);
+    font-size: 11px;
+    line-height: 2;
+}
+
+/* Submit Button */
+
+.auth-button {
+    width: 100%;
+    min-height: 49px;
+    margin-top: 8px;
+
+    border: 1px solid var(--auth-gold);
+    border-radius: 10px;
+
+    background: var(--auth-brown);
+    color: var(--auth-gold-light);
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.auth-button:hover {
+    background: var(--auth-gold);
+    color: var(--auth-brown);
+
+    box-shadow:
+        0 6px 18px rgba(217, 154, 25, 0.25);
+
+    transform: translateY(-2px);
+}
+
+.auth-button:active {
+    transform: translateY(0);
+}
+
+/* Error Message */
+
+.auth-error {
+    margin-bottom: 20px;
+    padding: 12px 15px;
+
+    border: 1px solid #C98265;
+    border-radius: 9px;
+
+    background: #F8E5D9;
+    color: #873F2D;
+
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Bottom Link */
+
+.auth-footer {
+    margin-top: 25px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--auth-border);
+
+    text-align: center;
+    color: var(--auth-muted);
+    font-size: 13px;
+}
+
+.auth-footer a {
+    margin-right: 5px;
+
+    color: #596B35;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: 0.2s ease;
+}
+
+.auth-footer a:hover {
+    color: var(--auth-gold);
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+
+    .auth-page {
+        padding: 35px 15px;
+    }
+
+    .auth-logo {
+        width: 75px;
+        height: 75px;
+    }
+
+    .auth-brand h1 {
+        font-size: 25px;
+    }
+
+    .auth-card,
+    .auth-register .auth-card {
+        padding: 30px 22px;
+        border-radius: 16px;
+    }
+
+    .auth-heading {
+        font-size: 22px;
+    }
+}
+
+/* ================================
+   Edit Profile Page
+================================ */
+
+.auth-edit .auth-container {
+    width: 100%;
+    max-width: 560px;
+}
+
+.auth-edit .auth-card {
+    width: 100%;
+    padding: 38px 40px;
+}
+
+/* Form paragraphs */
+
+.auth-edit .auth-form p {
+    margin-bottom: 20px;
+}
+
+/* Labels */
+
+.auth-edit .auth-form label {
+    display: block;
+    margin-bottom: 9px;
+    color: #3A2415;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Input fields */
+
+.auth-edit .auth-form input,
+.auth-edit .auth-form select,
+.auth-edit .auth-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    background-color: #FFFDF7;
+    border: 1px solid #E5D4AE;
+    border-radius: 9px;
+    outline: none;
+    color: #2A1A10;
+    font-family: inherit;
+    font-size: 14px;
+    transition: 0.25s ease;
+    box-sizing: border-box;
+}
+
+/* Focus effect */
+
+.auth-edit .auth-form input:focus,
+.auth-edit .auth-form select:focus,
+.auth-edit .auth-form textarea:focus {
+    border-color: #D99A19;
+    box-shadow: 0 0 8px rgba(217, 154, 25, 0.25);
+}
+
+/* Textarea */
+
+.auth-edit .auth-form textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Help text */
+
+.auth-edit .auth-form .helptext {
+    display: block;
+    margin-top: 7px;
+    color: #8A765C;
+    font-size: 12px;
+}
+
+/* Save button */
+
+.auth-edit .auth-button {
+    width: 100%;
+    margin-top: 12px;
+}
+
+/* Back link */
+
+.auth-edit .auth-footer {
+    margin-top: 24px;
+    padding-top: 18px;
+    border-top: 1px solid #E8DCC2;
+}
+
+.auth-edit .auth-footer a {
+    color: #8B5A12;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.25s ease;
+}
+
+.auth-edit .auth-footer a:hover {
+    color: #D99A19;
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+    .auth-edit .auth-card {
+        padding: 28px 22px;
+    }
+}

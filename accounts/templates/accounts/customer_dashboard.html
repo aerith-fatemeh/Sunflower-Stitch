@@ -1,0 +1,376 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>پنل مشتری | Sunflower Stitch</title>
+
+    <link rel="stylesheet" href="{% static 'css/header_footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/dashboard.css' %}">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="side-brand" href="">
+            <img src="{% static 'images/sunflowe-logo.webp' %}">
+            <span>
+                <b>Sun & Stitch</b>
+                <small>پنل مشتری</small>
+            </span>
+        </a>
+
+        <nav class="side-nav">
+            <a class="selected" href="#overview">
+                <i class="fa fa-house"></i>
+                داشبورد
+            </a>
+
+            <a href="#orders">
+                <i class="fa fa-bag-shopping"></i>
+                سفارش‌های من
+            </a>
+
+            <a href="#messages">
+                <i class="fa fa-comments"></i>
+                پیام‌ها
+            </a>
+
+            <a href="{% url 'edit_profile' %}">
+                <i class="fa fa-user"></i>
+                ویرایش اطلاعات حساب
+            </a>
+
+            <a href="{% url 'change_password' %}">
+                <i class="fa fa-user"></i>
+                تغییر رمز عبور
+            </a>
+
+            <a href="{% url 'tailor_application' %}">
+                <i class="fa fa-user"></i>
+                درخواست تغییر اکانت
+            </a>
+
+            <a href="{% url 'application_status' %}">
+                <i class="fa fa-user"></i>
+                وضعیت درخواست
+            </a>
+        </nav>
+
+        <a class="side-back" href="{% url 'register' %}">
+            <i class="fa fa-arrow-right-from-bracket"></i>
+            بازگشت به سایت
+        </a>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <!-- Top Header -->
+        <header class="dash-top">
+
+            <button class="mobile-menu" id="menuToggle"
+                    aria-label="بازکردن منو">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div>
+                <span class="eyebrow">CUSTOMER WORKSPACE</span>
+                <h1>پنل مشتری</h1>
+            </div>
+
+            <div class="profile">
+                <span class="avatar">
+                </span>
+
+                <span>
+                    <b></b>
+                    <small>عضو Sunflower Stitch</small>
+                </span>
+
+                <i class="fa fa-chevron-down"></i>
+            </div>
+
+        </header>
+
+
+        <!-- Welcome -->
+        <section class="welcome" id="overview">
+
+            <div>
+                <h2>
+                    سلام
+                    <span>✿{{ request.user.first_name }}</span>
+                </h2>
+
+                <p>
+                    خوش اومدی! آماده‌ای لباس بعدی خودت رو سفارش بدی؟
+                </p>
+            </div>
+
+            <a href="{% url 'edit_profile' %}" class="account-edit-button">
+                <i class="fa fa-pen"></i>
+                ویرایش اطلاعات حساب
+            </a>
+
+        </section>
+
+
+        <!-- Statistics -->
+        <section class="stat-grid">
+
+            <article class="stat-card">
+                <span class="stat-icon">
+                    <i class="fa fa-receipt"></i>
+                </span>
+
+                <div>
+                    <small>کل سفارش‌ها</small>
+                    <strong>۸</strong>
+                    <em>تمام سفارش‌های ثبت‌شده</em>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">
+                    <i class="fa fa-clock"></i>
+                </span>
+
+                <div>
+                    <small>سفارش‌های در انتظار</small>
+                    <strong>۲</strong>
+                    <em>منتظر بررسی خیاط</em>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">
+                    <i class="fa fa-scissors"></i>
+                </span>
+
+                <div>
+                    <small>در حال دوخت</small>
+                    <strong>۳</strong>
+                    <em>سفارش‌های فعال</em>
+                </div>
+            </article>
+
+            <article class="stat-card">
+                <span class="stat-icon">
+                    <i class="fa fa-circle-check"></i>
+                </span>
+
+                <div>
+                    <small>سفارش‌های تکمیل‌شده</small>
+                    <strong>۳</strong>
+                    <em>آماده و تحویل‌شده</em>
+                </div>
+            </article>
+
+        </section>
+
+
+        <!-- Orders -->
+        <section class="panel orders-panel" id="orders">
+
+            <div class="panel-head">
+                <div>
+                    <h2>سفارش‌های اخیر من</h2>
+                    <p>وضعیت سفارش‌های ثبت‌شده</p>
+                </div>
+
+                <a href="#orders" class="gold-button">
+                    مشاهده همه
+                </a>
+            </div>
+
+            <div class="table-scroll">
+
+                <table class="orders-table">
+
+                    <thead>
+                        <tr>
+                            <th>شماره سفارش</th>
+                            <th>نام خیاط</th>
+                            <th>نوع لباس</th>
+                            <th>تاریخ ثبت</th>
+                            <th>وضعیت</th>
+                            <th>عملیات</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr>
+                            <td>#2008</td>
+                            <td>زهرا رضایی</td>
+                            <td>مانتو</td>
+                            <td>۱۴۰۵/۰۸/۲۵</td>
+                            <td>
+                                <span class="status sewing">
+                                    در حال دوخت
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-action" title="مشاهده">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#2007</td>
+                            <td>مریم احمدی</td>
+                            <td>پیراهن</td>
+                            <td>۱۴۰۵/۰۸/۲۲</td>
+                            <td>
+                                <span class="status ready">
+                                    آماده تحویل
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-action" title="مشاهده">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>#2006</td>
+                            <td>زهرا رضایی</td>
+                            <td>شلوار</td>
+                            <td>۱۴۰۵/۰۸/۲۰</td>
+                            <td>
+                                <span class="status delivered">
+                                    تحویل شده
+                                </span>
+                            </td>
+                            <td>
+                                <button class="icon-action" title="مشاهده">
+                                    <i class="fa fa-eye"></i>
+                                </button>
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div class="panel-foot">
+                <span>نمایش ۳ سفارش اخیر</span>
+                <a href="#orders">مشاهده همه سفارش‌ها ←</a>
+            </div>
+
+        </section>
+
+
+        <!-- Bottom Panels -->
+        <div class="dash-columns customer-bottom">
+
+            <section class="panel" id="account">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>اطلاعات حساب کاربری</h2>
+                        <p>مشخصات حساب شما</p>
+                    </div>
+                </div>
+
+                <div class="account-details">
+
+                    <div>
+                        <span>نام کاربری</span>
+                        <b>{{ request.user.username }}</b>
+                    </div>
+
+                    <div>
+                        <span>نام</span>
+                        <b>
+                            {{ request.user.first_name }}
+                        </b>
+                    </div>
+
+                    <div>
+                        <span>نام خانوادگی</span>
+                        <b>
+                            {{ request.user.last_name }}
+                        </b>
+                    </div>
+
+                    <div>
+                        <span>شماره تماس</span>
+                        <b>
+                            {{ request.user.phone }}
+                        </b>
+                    </div>
+
+                    <div>
+                        <span>ایمیل</span>
+                        <b>
+                            {{ request.user.last_name }}
+                        </b>
+                    </div>
+
+                    <a href="" class="text-link">
+                        ویرایش اطلاعات ←
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <section class="panel message-panel" id="messages">
+
+                <div class="panel-head">
+                    <div>
+                        <h2>پیام‌ها</h2>
+                        <p>ارتباط با خیاط‌ها</p>
+                    </div>
+
+                    <i class="fa fa-comments message-icon"></i>
+                </div>
+
+                <div class="message-empty">
+                    <i class="fa fa-comment-dots"></i>
+
+                    <b>بخش پیام‌ها</b>
+
+                    <p>
+                        در آینده می‌تونی از این قسمت با خیاط موردنظرت
+                        گفتگو کنی.
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script>
+    const menuToggle = document.getElementById("menuToggle");
+    const sidebar = document.getElementById("sidebar");
+
+    menuToggle.addEventListener("click", function () {
+        sidebar.classList.toggle("open");
+    });
+</script>
+
+</body>
+</html>

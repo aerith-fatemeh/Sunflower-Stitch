@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>وضعیت درخواست خیاطی</title>
+    <link rel="stylesheet" href="{% static 'css/application_status.css' %}">
+</head>
+<body>
+   
+<main class="account-card status-card">
+
+    <h1>وضعیت درخواست خیاطی من</h1>
+
+    {% if application %}
+
+        <p class="shop-name">
+            نام مزون:
+            {{ application.shop_name }}
+        </p>
+
+        {% if application.status == 'pending' %}
+
+            <div class="status-box pending">
+                <h2>در انتظار بررسی</h2>
+                <p>
+                    درخواست شما ثبت شده و منتظر بررسی
+                    مدیر سایت است.
+                </p>
+            </div>
+
+        {% elif application.status == 'approved' %}
+
+            <div class="status-box approved">
+                <h2>درخواست شما تأیید شده است!</h2>
+                <p>
+                    حساب شما اکنون به حساب خیاط تبدیل شده است.
+                </p>
+            </div>
+
+        {% elif application.status == 'rejected' %}
+
+            <div class="status-box rejected">
+                <h2>درخواست شما رد شده است.</h2>
+                <p>
+                    متأسفانه درخواست شما تأیید نشد.
+                </p>
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+        <div class="status-box empty">
+            <h2>هنوز درخواستی ثبت نکرده‌اید.</h2>
+            <p>
+                برای شروع فعالیت به عنوان خیاط،
+                ابتدا درخواست خود را ثبت کنید.
+            </p>
+        </div>
+
+    {% endif %}
+
+</main>
+</body>
+</html>
