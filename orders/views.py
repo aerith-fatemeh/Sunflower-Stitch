@@ -1,9 +1,126 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.decorators import login_required
 from accounts.models import TailorProfile
-from .forms import TailorServiceForm
-from .models import TailorService
+from .forms import TailorServiceForm, GarmentModelForm
+from .models import TailorService, GarmentModel
 # Create your views here.
+
+
+@login_required
+def create_garment_model_view(request):
+    if request.user.role != 'tailor':
+        return redirect('login')
+
+    try:
+        tailor_profile = request.user.tailor_profile
+    except TailorProfile.DoesNotExist:
+        return redirect('login')
+
+    if request.method == 'POST':
+        form = GarmentModelForm(
+            request.POST,
+            request.FILES
+        )
+
+        if form.is_valid():
+            garment = form.save(commit=False)
+            garment.tailor = tailor_profile
+            garment.save()
+
+            return redirect('tailor_garments')
+
+    else:
+        form = GarmentModelForm()
+
+    return render(
+        request,
+        'orders/create_garment_model.html',
+        {'form': form}
+    )
+
+@login_required
+def edit_garment_model_view(request, garment_id):
+    if request.user.role != 'tailor':
+        return redirect('login')
+
+    try:
+        tailor_profile = request.user.tailor_profile
+    except TailorProfile.DoesNotExist:
+        return redirect('login')
+
+    garment = get_object_or_404(
+        GarmentModel,
+        id=garment_id,
+        tailor=tailor_profile
+    )
+
+    if request.method == 'POST':
+        form = GarmentModelForm(
+            request.POST,
+            request.FILES,
+            instance=garment
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect('tailor_garments')
+
+    else:
+        form = GarmentModelForm(instance=garment)
+
+    return render(
+        request,
+        'orders/edit_garment_model.html',
+        {
+            'form': form,
+            'garment': garment
+        }
+    )
+
+@login_required
+def toggle_garment_model_view(request, garment_id):
+    if request.user.role != 'tailor':
+        return redirect('login')
+
+    try:
+        tailor_profile = request.user.tailor_profile
+    except TailorProfile.DoesNotExist:
+        return redirect('login')
+
+    if request.method != 'POST':
+        return redirect('tailor_garments')
+
+    garment = get_object_or_404(
+        GarmentModel,
+        id=garment_id,
+        tailor=tailor_profile
+    )
+
+    garment.is_active = not garment.is_active
+    garment.save(update_fields=['is_active'])
+
+    return redirect('tailor_garments')
+
+@login_required
+def tailor_garments_view(request):
+    if request.user.role != 'tailor':
+        return redirect('login')
+
+    try:
+        tailor_profile = request.user.tailor_profile
+    except TailorProfile.DoesNotExist:
+        return redirect('login')
+
+    garments = GarmentModel.objects.filter(
+        tailor=tailor_profile
+    ).select_related('category').order_by('-created_at')
+
+    return render(
+        request,
+        'orders/tailor_garments.html',
+        {'garments': garments}
+    )
+
 
 @login_required
 def create_tailor_service_view(request):

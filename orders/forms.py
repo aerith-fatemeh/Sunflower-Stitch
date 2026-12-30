@@ -1,5 +1,5 @@
 from django import forms
-from .models import TailorService, GarmentModel, Fabric
+from .models import TailorService, GarmentModel, Fabric, GarmentCategory
 
 
 class TailorServiceForm(forms.ModelForm):
@@ -64,5 +64,43 @@ class TailorServiceForm(forms.ModelForm):
         )
 
         self.fields['fabrics'].queryset = Fabric.objects.filter(
+            is_active=True
+        )
+
+
+class GarmentModelForm(forms.ModelForm):
+
+    class Meta:
+        model = GarmentModel
+
+        fields = [
+            'category',
+            'name',
+            'description',
+            'image',
+        ]
+
+        labels = {
+            'category': 'دسته‌بندی لباس',
+            'name': 'نام مدل لباس',
+            'description': 'توضیحات مدل لباس',
+            'image': 'تصویر لباس',
+        }
+
+        widgets = {
+            'category': forms.Select(),
+            'name': forms.TextInput(attrs={
+                'placeholder': 'مثلاً مانتو کتی'
+            }),
+            'description': forms.Textarea(attrs={
+                'rows': 4,
+                'placeholder': 'توضیحات مربوط به مدل لباس...'
+            }),
+        }
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+
+        self.fields['category'].queryset = GarmentCategory.objects.filter(
             is_active=True
         )

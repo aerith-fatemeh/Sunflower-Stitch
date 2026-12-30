@@ -5,6 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>پنل خیاط | آفتابگردون</title>
+    <link rel="icon" href="{% static 'icon/icon.webp' %}" type="image/webp">
     <link rel="stylesheet" href="{% static 'css/pages/header_footer.css' %}">
     <link rel="stylesheet" href="{% static 'css/accounts/tailor-dashboard.css' %}">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
@@ -18,21 +19,38 @@
             </a>
             <nav class="side-nav">
                 <a class="selected" href="{% url 'tailor_dashboard' %}">
-                    <i class="fa fa-house"></i> داشبورد
+                    <i class="fa fa-house"></i>
+                     داشبورد
                 </a>
-                <a href="#orders"><i class="fa fa-bag-shopping"></i> سفارش‌ها
+
+                <a href="#orders">
+                    <i class="fa fa-bag-shopping"></i>
+                     سفارش‌ها
                 </a>
-                <a href="#customers"><i class="fa fa-users"></i> مشتریان
+                
+                <a href="#customers">
+                    <i class="fa fa-users"></i>
+                     مشتریان
                 </a>
-                <a href="#messages"><i class="fa fa-comments"></i>پیام‌ها
+
+                <a href="#messages">
+                    <i class="fa fa-comments"></i>
+                     پیام‌ها
                 </a>
+
                 <a href="{% url 'tailor_services' %}">
                     <i class="fa fa-scissors"></i>
                     خدمات من
                 </a>
-                <a href="#calendar"><i class="fa fa-calendar-days"></i> تقویم کاری
+
+                <a href="{% url 'tailor_garments' %}">
+                    <i class="fa fa-shirt"></i>
+                     مدل‌های لباس
                 </a>
-                <a href="{% url 'edit_profile' %}"><i class="fa fa-gear"></i> تنظیمات
+
+                <a href="{% url 'edit_profile' %}">
+                    <i class="fa fa-gear"></i>
+                     تنظیمات
                 </a>
             </nav>
             <a class="side-back" href="/">
@@ -90,12 +108,12 @@
                 </article>
                 <article class="stat-card">
                     <span class="stat-icon">
-                        <i class="fa fa-circle-check"></i>
+                        <i class="fa fa-shirt"></i>
                     </span>
                     <div>
-                        <small>تحویل امروز</small>
+                        <small>مدل لباس</small>
                         <strong>۰</strong>
-                        <em>هنوز تحویلی ندارید</em>
+                        <em>مدل های فعال</em>
                     </div>
                 </article>
             </section>

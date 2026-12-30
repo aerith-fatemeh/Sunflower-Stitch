@@ -1,0 +1,180 @@
+<!doctype html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>	ویرایش مدل لباس | Sun & Stitch</title>
+    <link rel="icon" href="{% static 'icon/icon.webp' %}" type="image/webp">
+    <link rel="stylesheet" href="{% static 'css/pages/header_footer.css' %}">
+    <link rel="stylesheet" href="{% static 'css/accounts/tailor-dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/orders/create-garment-model.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="side-brand" href="/">
+            <img src="{% static 'icon/sunflowe-logo.webp' %}" alt="Sun & Stitch">
+            <span>
+                <b>Sun & Stitch</b>
+                <small>پنل مدیریت خیاط</small>
+            </span>
+        </a>
+
+        <nav class="side-nav">
+
+            <a href="{% url 'tailor_dashboard' %}">
+                <i class="fa fa-house"></i>
+                داشبورد
+            </a>
+
+            <a href="#orders">
+                <i class="fa fa-bag-shopping"></i>
+                سفارش‌ها
+            </a>
+
+            <a href="#customers">
+                <i class="fa fa-users"></i>
+                مشتریان
+            </a>
+
+            <a href="#messages">
+                <i class="fa fa-comments"></i>
+                پیام‌ها
+            </a>
+
+            <a href="{% url 'tailor_services' %}">
+                <i class="fa fa-scissors"></i>
+                خدمات من
+            </a>
+
+            <a class="selected" href="{% url 'tailor_garments' %}">
+                <i class="fa fa-shirt"></i>
+                مدل‌های لباس
+            </a>
+
+            <a href="{% url 'edit_profile' %}">
+                <i class="fa fa-gear"></i>
+                تنظیمات
+            </a>
+
+        </nav>
+
+        <a class="side-back" href="/">
+            <i class="fa fa-arrow-right-from-bracket"></i>
+            بازگشت به سایت
+        </a>
+
+    </aside>
+
+    <!-- Main -->
+    <main class="dashboard-main">
+
+        <header class="dash-top">
+
+            <button class="mobile-menu" id="menuToggle"
+                    aria-label="بازکردن منو">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div>
+                <span class="eyebrow">TAILOR WORKSPACE</span>
+                <h1>ویرایش مدل لباس</h1>
+            </div>
+
+            <div class="profile">
+                <span class="avatar">
+                    {{ request.user.get_full_name|default:request.user.username|first }}
+                </span>
+
+                <span>
+                    <b>{{ request.user.get_full_name|default:request.user.username }}</b>
+                    <small>خیاط عضو آفتابگردون</small>
+                </span>
+
+                <i class="fa fa-chevron-down"></i>
+            </div>
+
+        </header>
+
+        <!-- Introduction -->
+        <section class="garment-form-welcome">
+            <div>
+                <h2>اطلاعات مدل لباست رو به‌روزرسانی کن! ✿<span>✿</span></h2>
+                <p>
+                    مشخصات لباس رو وارد کن تا بتونی خدمات دوخت مربوط به اون رو ارائه بدی.
+                </p>
+            </div>
+
+            <div class="welcome-icon">
+                <i class="fa fa-shirt"></i>
+            </div>
+        </section>
+
+        <!-- Form -->
+        <section class="panel garment-form-panel">
+
+            <div class="panel-head">
+                <div>
+                    <h2>ویرایش اطلاعات مدل لباس</h2>
+                    <p>تغییرات موردنظرت رو اعمال کن.</p>
+                </div>
+            </div>
+
+            <form method="post"
+                  enctype="multipart/form-data"
+                  class="garment-form">
+
+                {% csrf_token %}
+
+                {% if form.non_field_errors %}
+                    <div class="form-errors">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <div class="garment-form-fields">
+                    {{ form.as_div }}
+                </div>
+
+                <div class="form-actions">
+
+                    <button type="submit" class="gold-button">
+                        <i class="fa fa-check"></i>
+                        ذخیره تغییرات
+                    </button>
+
+                    <a href="{% url 'tailor_garments' %}" class="cancel-button">
+                        انصراف
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+</script>
+
+</body>
+</html>

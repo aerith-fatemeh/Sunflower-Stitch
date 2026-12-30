@@ -1,0 +1,216 @@
+
+/* ================================
+   Create Garment Model
+================================ */
+
+.garment-form-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: linear-gradient(110deg, #fff9e9, #f7e7c5);
+    border: 1px solid #ead9b7;
+    border-radius: 15px;
+
+    padding: 20px 23px;
+    margin-bottom: 20px;
+}
+
+.garment-form-welcome h2 {
+    color: var(--brown);
+    font-size: 19px;
+    margin: 0;
+}
+
+.garment-form-welcome h2 span {
+    color: var(--gold);
+}
+
+.garment-form-welcome p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+    margin: 7px 0 0;
+}
+
+.welcome-icon {
+    width: 55px;
+    height: 55px;
+    flex: 0 0 55px;
+
+    display: grid;
+    place-items: center;
+
+    background: #f8e8c0;
+    color: #a87814;
+    border-radius: 15px;
+    font-size: 24px;
+}
+
+/* Form Panel */
+
+.garment-form-panel {
+    max-width: 850px;
+}
+
+.garment-form {
+    margin-top: 20px;
+}
+
+.garment-form-fields {
+    display: grid;
+    gap: 20px;
+}
+
+.garment-form-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.garment-form-fields label {
+    color: var(--brown);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.garment-form-fields input:not([type="checkbox"]):not([type="radio"]),
+.garment-form-fields select,
+.garment-form-fields textarea {
+    width: 100%;
+    padding: 12px 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 9px;
+
+    background: #fffdf8;
+    color: var(--ink);
+
+    font-family: inherit;
+    font-size: 12px;
+
+    outline: none;
+    transition: 0.2s;
+}
+
+.garment-form-fields input:focus,
+.garment-form-fields select:focus,
+.garment-form-fields textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px #d99a191c;
+}
+
+.garment-form-fields textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.garment-form-fields input[type="file"] {
+    background: #fffdf8;
+    padding: 10px;
+    border: 1px dashed #d9bd83;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+/* Help Text */
+
+.garment-form-fields .helptext {
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+/* Errors */
+
+.garment-form-fields .errorlist,
+.form-errors {
+    color: #a83d32;
+    font-size: 11px;
+    line-height: 2;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* Form Actions */
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    border-top: 1px solid var(--line);
+    margin-top: 25px;
+    padding-top: 20px;
+}
+
+.form-actions .gold-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 22px;
+    font-family: inherit;
+}
+
+.cancel-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 11px 20px;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    color: var(--muted);
+    background: #fffdf8;
+
+    text-decoration: none;
+    font-size: 11px;
+
+    transition: 0.2s;
+}
+
+.cancel-button:hover {
+    border-color: var(--gold);
+    color: var(--brown);
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+
+    .garment-form-welcome {
+        padding: 16px;
+    }
+
+    .garment-form-welcome h2 {
+        font-size: 15px;
+    }
+
+    .welcome-icon {
+        width: 43px;
+        height: 43px;
+        flex-basis: 43px;
+        font-size: 19px;
+    }
+
+    .garment-form-panel {
+        padding: 16px;
+    }
+
+    .form-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-actions button,
+    .form-actions a {
+        width: 100%;
+    }
+}

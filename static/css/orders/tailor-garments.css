@@ -1,0 +1,431 @@
+
+/* ================================
+   Tailor Garments Management
+================================ */
+/* Remove default link underline */
+.garment-welcome a,
+.garment-empty a,
+.garment-card a,
+.sidebar a,
+.dash-top a {
+    text-decoration: none !important;
+}
+
+.garment-welcome {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    background: linear-gradient(110deg, #fff9e9, #f7e7c5);
+    border: 1px solid #ead9b7;
+    border-radius: 15px;
+
+    padding: 20px 23px;
+    margin-bottom: 20px;
+}
+
+.garment-welcome h2 {
+    font-size: 19px;
+    color: var(--brown);
+    margin: 0;
+}
+
+.garment-welcome h2 span {
+    color: var(--gold);
+}
+
+.garment-welcome p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 7px 0 0;
+    line-height: 2;
+}
+
+.add-garment-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Summary */
+
+.garment-summary {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: min(100%, 300px);
+
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 13px;
+
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.garment-summary-icon {
+    width: 45px;
+    height: 45px;
+    flex: 0 0 45px;
+
+    display: grid;
+    place-items: center;
+
+    background: #f8e8c0;
+    color: #a87814;
+    border-radius: 12px;
+
+    font-size: 19px;
+}
+
+.garment-summary div:last-child {
+    display: grid;
+    gap: 3px;
+}
+
+.garment-summary small {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.garment-summary strong {
+    font-size: 23px;
+    color: var(--brown);
+}
+
+/* Main Panel */
+
+.garment-panel {
+    min-height: 350px;
+}
+
+.garment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* Garment Card */
+
+.garment-card {
+    background: #fffdf7;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    overflow: hidden;
+
+    transition: 0.25s ease;
+}
+
+.garment-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #38240e12;
+}
+
+.garment-image {
+    height: 190px;
+    position: relative;
+    overflow: hidden;
+    background: #f4ead3;
+}
+
+.garment-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.no-garment-image {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    color: #a98a53;
+}
+
+.no-garment-image i {
+    font-size: 42px;
+}
+
+.no-garment-image span {
+    font-size: 11px;
+}
+
+/* Status */
+
+.garment-status {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    padding: 5px 12px;
+    border-radius: 20px;
+
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.garment-status.active {
+    background: #e7ebd9;
+    color: #52632f;
+}
+
+.garment-status.inactive {
+    background: #eee5df;
+    color: #876653;
+}
+
+/* Card Content */
+
+.garment-card-body {
+    padding: 16px;
+}
+
+.garment-category {
+    display: inline-block;
+
+    background: #f8e8c0;
+    color: #86601a;
+
+    border-radius: 20px;
+    padding: 5px 12px;
+
+    font-size: 10px;
+}
+
+.garment-card-body h3 {
+    color: var(--brown);
+    font-size: 16px;
+    margin: 12px 0 7px;
+}
+
+.garment-card-body p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+
+    min-height: 44px;
+    margin: 0;
+}
+
+.garment-card-footer {
+    border-top: 1px solid var(--line);
+    margin-top: 14px;
+    padding-top: 12px;
+}
+
+.garment-card-footer small {
+    color: var(--muted);
+    font-size: 10px;
+}
+
+.garment-card-footer i {
+    color: var(--gold);
+    margin-left: 5px;
+}
+
+/* Empty State */
+
+.garment-empty {
+    min-height: 270px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+    padding: 25px;
+}
+
+.empty-icon {
+    width: 75px;
+    height: 75px;
+
+    display: grid;
+    place-items: center;
+
+    background: #f8e8c0;
+    color: #a87814;
+
+    border-radius: 50%;
+    font-size: 30px;
+
+    margin-bottom: 15px;
+}
+
+.garment-empty h3 {
+    color: var(--brown);
+    font-size: 16px;
+    margin: 0 0 7px;
+}
+
+.garment-empty p {
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 2;
+
+    max-width: 360px;
+    margin: 0 0 18px;
+}
+
+.garment-empty a {
+    text-decoration: none;
+}
+
+/* Garment Card Actions */
+
+.garment-card-actions {
+    display: flex;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.garment-card-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    background: #f8e8c0;
+    color: #76501c !important;
+
+    border: 1px solid #ead39b;
+    border-radius: 9px;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    text-decoration: none !important;
+
+    transition: all 0.25s ease;
+}
+
+.garment-card-actions a:hover {
+    background: #8b6234;
+    color: #fff9e9 !important;
+    border-color: #8b6234;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #38240e18;
+}
+
+.garment-card-actions a i {
+    font-size: 13px;
+}
+
+/* is acctive button style */
+/* Toggle Garment Button */
+
+.garment-card-actions {
+    justify-content: space-between;
+    direction: ltr;
+}
+
+.garment-card-actions form {
+    margin: 0;
+}
+
+/* Shared Garment Actions */
+
+.garment-card-actions a,
+.garment-card-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 9px 16px;
+
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    border-radius: 9px;
+    text-decoration: none !important;
+
+    cursor: pointer;
+    direction: rtl;
+    transition: all 0.25s ease;
+}
+
+/* Edit Button */
+
+.garment-card-actions a {
+    background: #f8e8c0;
+    color: #76501c !important;
+    border: 1px solid #ead39b;
+}
+
+.garment-card-actions a:hover {
+    background: #8b6234;
+    color: #fff9e9 !important;
+    border-color: #8b6234;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #38240e18;
+}
+
+/* Toggle Button */
+
+.toggle-garment-button {
+    background: #f8e8c0;
+    color: #76501c;
+    border: 1px solid #ead39b;
+}
+
+.toggle-garment-button:hover {
+    background: #8b6234;
+    color: #fff9e9;
+    border-color: #8b6234;
+
+    transform: translateY(-2px);
+    box-shadow: 0 5px 12px #38240e18;
+}
+
+/* Icons */
+
+.garment-card-actions a i,
+.garment-card-actions button i {
+    font-size: 13px;
+}
+
+/* Responsive */
+
+@media (max-width: 1000px) {
+    .garment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 700px) {
+    .garment-welcome {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .add-garment-button {
+        justify-content: center;
+    }
+
+    .garment-summary {
+        width: 100%;
+    }
+
+    .garment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .garment-image {
+        height: 210px;
+    }
+}

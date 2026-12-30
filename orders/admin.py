@@ -1,24 +1,32 @@
 from django.contrib import admin
-from .models import GarmentModel, Fabric, TailorService
-
-# Register your models here.
+from .models import GarmentCategory, GarmentModel, Fabric, TailorService
 
 
-@admin.register(GarmentModel)
-class GarmentModelAdmin(admin.ModelAdmin):
+# مدیریت دسته‌بندی لباس‌ها
+@admin.register(GarmentCategory)
+class GarmentCategoryAdmin(admin.ModelAdmin):
     list_display = ('name', 'is_active', 'created_at')
     list_filter = ('is_active',)
     search_fields = ('name',)
 
 
-#ثبت مدل پارچه
+# مدیریت مدل‌های لباس
+@admin.register(GarmentModel)
+class GarmentModelAdmin(admin.ModelAdmin):
+    list_display = ('name', 'category', 'tailor', 'is_active', 'created_at')
+    list_filter = ('is_active', 'category')
+    search_fields = ('name', 'tailor__user__username')
+
+
+# مدیریت پارچه‌ها
 @admin.register(Fabric)
 class FabricAdmin(admin.ModelAdmin):
     list_display = ('name', 'is_active', 'created_at')
     list_filter = ('is_active',)
     search_fields = ('name',)
 
-# ثبت خدمات پنل خیاط
+
+# مدیریت خدمات پنل خیاط
 @admin.register(TailorService)
 class TailorServiceAdmin(admin.ModelAdmin):
     list_display = (

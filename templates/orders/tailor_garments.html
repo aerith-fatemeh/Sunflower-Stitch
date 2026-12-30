@@ -1,0 +1,288 @@
+<!doctype html>
+{% load static %}
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>مدل‌های لباس من | Sun & Stitch</title>
+    <link rel="icon" href="{% static 'icon/icon.webp' %}" type="image/webp">
+    <link rel="stylesheet" href="{% static 'css/accounts/tailor-dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/orders/tailor-garments.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+</head>
+
+<body class="dashboard-body">
+
+<div class="dashboard-shell">
+
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+
+        <a class="side-brand" href="/">
+            <img src="{% static 'icon/sunflowe-logo.webp' %}" alt="Sun & Stitch">
+            <span>
+                <b>Sun & Stitch</b>
+                <small>پنل مدیریت خیاط</small>
+            </span>
+        </a>
+
+        <nav class="side-nav">
+
+            <a href="{% url 'tailor_dashboard' %}">
+                <i class="fa fa-house"></i>
+                داشبورد
+            </a>
+
+            <a href="#orders">
+                <i class="fa fa-bag-shopping"></i>
+                سفارش‌ها
+            </a>
+
+            <a href="#customers">
+                <i class="fa fa-users"></i>
+                مشتریان
+            </a>
+
+            <a href="#messages">
+                <i class="fa fa-comments"></i>
+                پیام‌ها
+            </a>
+
+            <a href="{% url 'tailor_services' %}">
+                    <i class="fa fa-scissors"></i>
+                    خدمات من
+            </a>
+
+            <a class="selected" href="{% url 'tailor_garments' %}">
+                <i class="fa fa-shirt"></i>
+                مدل‌های لباس
+            </a>
+
+            <a href="{% url 'edit_profile' %}">
+                <i class="fa fa-gear"></i>
+                تنظیمات
+            </a>
+
+        </nav>
+
+        <a class="side-back" href="/">
+            <i class="fa fa-arrow-right-from-bracket"></i>
+            بازگشت به سایت
+        </a>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+
+        <header class="dash-top">
+
+            <button class="mobile-menu" id="menuToggle"
+                    aria-label="بازکردن منو">
+                <i class="fa fa-bars"></i>
+            </button>
+
+            <div>
+                <span class="eyebrow">TAILOR WORKSPACE</span>
+                <h1>مدل‌های لباس من</h1>
+            </div>
+
+            <div class="profile">
+
+                <span class="avatar">
+                    {{ request.user.get_full_name|default:request.user.username|first }}
+                </span>
+
+                <span>
+                    <b>
+                        {{ request.user.get_full_name|default:request.user.username }}
+                    </b>
+                    <small>خیاط عضو آفتابگردون</small>
+                </span>
+
+                <i class="fa fa-chevron-down"></i>
+
+            </div>
+
+        </header>
+
+        <!-- Introduction -->
+        <section class="garment-welcome">
+
+            <div>
+                <h2>
+                    مدل‌های لباس خودت رو مدیریت کن!
+                    <span>✿</span>
+                </h2>
+
+                <p>
+                    مدل‌های مختلفی که برای دوخت ارائه می‌دی،
+                    اینجا ثبت و مدیریت می‌شن.
+                </p>
+            </div>
+
+            <a href="{% url 'create_garment_model' %}"
+               class="gold-button add-garment-button">
+
+                <i class="fa fa-plus"></i>
+                ثبت مدل لباس جدید
+
+            </a>
+
+        </section>
+
+        <!-- Garment Count -->
+        <section class="garment-summary">
+
+            <div class="garment-summary-icon">
+                <i class="fa fa-shirt"></i>
+            </div>
+
+            <div>
+                <small>تعداد مدل‌های ثبت‌شده</small>
+                <strong>{{ garments.count }}</strong>
+            </div>
+
+        </section>
+
+        <!-- Garment List -->
+        <section class="panel garment-panel">
+
+            <div class="panel-head">
+
+                <div>
+                    <h2>فهرست مدل‌های لباس</h2>
+                    <p>مدل‌هایی که تاکنون در سایت ثبت کرده‌اید</p>
+                </div>
+
+            </div>
+
+            {% if garments %}
+
+                <div class="garment-grid">
+
+                    {% for garment in garments %}
+
+                        <article class="garment-card">
+
+                            <div class="garment-image">
+
+                                {% if garment.image %}
+                                    <img src="{{ garment.image.url }}"
+                                         alt="{{ garment.name }}">
+                                {% else %}
+                                    <div class="no-garment-image">
+                                        <i class="fa fa-shirt"></i>
+                                        <span>بدون تصویر</span>
+                                    </div>
+                                {% endif %}
+
+                                {% if garment.is_active %}
+                                    <span class="garment-status active">
+                                        فعال
+                                    </span>
+                                {% else %}
+                                    <span class="garment-status inactive">
+                                        غیرفعال
+                                    </span>
+                                {% endif %}
+
+                            </div>
+
+                            <div class="garment-card-body">
+
+                                <span class="garment-category">
+                                    {{ garment.category.name }}
+                                </span>
+
+                                <h3>{{ garment.name }}</h3>
+
+                                <p>
+                                    {% if garment.description %}
+                                        {{ garment.description|truncatechars:100 }}
+                                    {% else %}
+                                        توضیحاتی برای این مدل ثبت نشده است.
+                                    {% endif %}
+                                </p>
+
+                                <div class="garment-card-footer">
+                                    <small>
+                                        <i class="fa fa-calendar"></i>
+                                        {{ garment.created_at|date:"Y/m/d" }}
+                                    </small>
+
+                                    <div class="garment-card-actions">
+                                        <form method="post" action="{% url 'toggle_garment_model' garment.pk %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="toggle-garment-button">
+                                                {% if garment.is_active %}
+                                                    <i class="fa-solid fa-eye-slash"></i>
+                                                     غیرفعال کردن
+                                                {% else %}
+                                                    <i class="fa-solid fa-eye"></i>
+                                                     فعال کردن
+                                                {% endif %}
+                                            </button>
+                                        </form>
+                                        
+                                        <a href="{% url 'edit_garment_model' garment.pk %}">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                             ویرایش مدل
+                                        </a>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                        </article>
+
+                    {% endfor %}
+                </div>
+
+            {% else %}
+
+                <div class="garment-empty">
+
+                    <div class="empty-icon">
+                        <i class="fa fa-shirt"></i>
+                    </div>
+
+                    <h3>هنوز مدلی ثبت نکرده‌ای!</h3>
+
+                    <p>
+                        اولین مدل لباس خودت رو ثبت کن تا
+                        بتونی خدمات دوخت مربوط به اون رو ارائه بدی.
+                    </p>
+
+                    <a href="{% url 'create_garment_model' %}"
+                       class="gold-button">
+
+                        <i class="fa fa-plus"></i>
+                        ثبت اولین مدل لباس
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+        </section>
+
+    </main>
+
+</div>
+
+<script>
+    const menuToggle = document.getElementById('menuToggle');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuToggle && sidebar) {
+        menuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('open');
+        });
+    }
+</script>
+
+</body>
+</html>

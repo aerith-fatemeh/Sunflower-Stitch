@@ -4,15 +4,41 @@ from django.conf import settings
 from django.core.validators import MinValueValidator
 # Create your models here.
 
-class GarmentModel(models.Model):
-    name = models.CharField(max_length=100)
+class GarmentCategory(models.Model):
+    name = models.CharField(max_length=100, unique=True)
     description = models.TextField(blank=True)
+    is_active = models.BooleanField(default=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.name
+
+class GarmentModel(models.Model):
+
+    tailor = models.ForeignKey(
+    TailorProfile,
+    on_delete=models.CASCADE,
+    related_name='garments',
+    )
+
+    category = models.ForeignKey(
+    GarmentCategory,
+    on_delete=models.PROTECT,
+    related_name='garments',
+    )
+
+    name = models.CharField(max_length=100)
+
+    description = models.TextField(blank=True)
+
     image = models.ImageField(
         upload_to='garments/',
         blank=True,
         null=True
     )
+
     is_active = models.BooleanField(default=True)
+
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
