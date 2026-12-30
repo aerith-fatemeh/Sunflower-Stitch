@@ -2,7 +2,6 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from . import views
 from django.contrib.auth.views import LogoutView
-
 urlpatterns = [
     path(
         'register/', views.register_view, name='register'
@@ -35,4 +34,8 @@ urlpatterns = [
     path(
         'change-password/', views.change_password_view, name='change_password'
     ),
+
+    path(
+        'tailor/dashboard/', views.tailor_dashboard_view, name='tailor_dashboard'
+        ),
 ]

@@ -1,0 +1,27 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت خدمت جدید</title>
+</head>
+<body>
+
+    <main>
+        <h2>ثبت خدمت جدید</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_div }}
+
+            <button type="submit">
+                ثبت خدمت
+            </button>
+        </form>
+    </main>
+
+</body>
+</html>
+```

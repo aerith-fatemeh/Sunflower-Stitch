@@ -4,7 +4,8 @@ from .forms import RegisterForm, TailorApplicationForm, UserUpdateForm
 from .models import TailorApplication
 from django.contrib.auth.forms import PasswordChangeForm
 from django.contrib.auth import update_session_auth_hash
-
+from accounts.models import TailorProfile
+from orders.models import TailorService
 # Create your views here.
 
 
@@ -119,4 +120,32 @@ def change_password_view(request):
         request,
         'accounts/change_password.html',
         {'form': form}
+    )
+
+@login_required
+def tailor_dashboard_view(request):
+
+    if request.user.role != 'tailor':
+        return redirect('login')
+
+    try:
+        tailor_profile = request.user.tailor_profile
+    except TailorProfile.DoesNotExist:
+        return redirect('login')
+
+    services = TailorService.objects.filter(
+        tailor=tailor_profile
+    )
+
+    context = {
+        'tailor': tailor_profile,
+        'services_count': services.count(),
+        'active_services_count': services.filter(is_active=True).count(),
+        'inactive_services_count': services.filter(is_active=False).count(),
+    }
+
+    return render(
+        request,
+        'accounts/tailor_dashboard.html',
+        context
     )

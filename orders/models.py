@@ -1,7 +1,7 @@
 from django.db import models
 from accounts.models import TailorProfile
 from django.conf import settings
-
+from django.core.validators import MinValueValidator
 # Create your models here.
 
 class GarmentModel(models.Model):
@@ -49,11 +49,14 @@ class TailorService(models.Model):
     )
 
     base_price = models.DecimalField(
-        max_digits=12,
-        decimal_places=0
-    )
+    max_digits=12,
+    decimal_places=0,
+    validators=[MinValueValidator(100000)]
+)
 
-    estimated_days = models.PositiveIntegerField()
+    estimated_days = models.PositiveIntegerField(
+    validators=[MinValueValidator(1)]
+)
 
     fabrics = models.ManyToManyField(
         Fabric,
@@ -79,6 +82,20 @@ class TailorService(models.Model):
 
 class OrderRequest(models.Model):
 
+    STATUS_CHOICES = [
+        ('pending', 'در انتظار پاسخ خیاط'),
+        ('accepted', 'پذیرفته شده'),
+        ('rejected', 'رد شده'),
+        ('in_progress', 'در حال دوخت'),
+        ('completed', 'تکمیل شده'),
+        ('cancelled', 'لغو شده'),
+    ]
+
+    FABRIC_SUPPLY_CHOICES = [
+        ('tailor', 'تهیه توسط خیاط'),
+        ('customer', 'تهیه توسط مشتری'),
+    ]
+
     customer = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
@@ -86,21 +103,56 @@ class OrderRequest(models.Model):
     )
 
     tailor_service = models.ForeignKey(
-        'TailorService',
+        TailorService,
         on_delete=models.PROTECT,
         related_name='order_requests'
     )
 
     fabric = models.ForeignKey(
-        'Fabric',
+        Fabric,
         on_delete=models.PROTECT,
         related_name='order_requests'
     )
 
     fabric_supply = models.CharField(
         max_length=10,
-        choices=[
-            ('tailor', 'تهیه توسط خیاط'),
-            ('customer', 'تهیه توسط مشتری'),
-        ]
+        choices=FABRIC_SUPPLY_CHOICES
     )
+
+    status = models.CharField(
+        max_length=15,
+        choices=STATUS_CHOICES,
+        default='pending'
+    )
+
+    measurements = models.JSONField(
+        default=dict,
+        blank=True
+    )
+
+    customer_description = models.TextField(
+        blank=True
+    )
+
+    price_at_request = models.DecimalField(
+        max_digits=12,
+        decimal_places=0,
+        null=True,
+        blank=True
+    )
+
+    estimated_days_at_request = models.PositiveIntegerField(
+        null=True,
+        blank=True
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
+
+    updated_at = models.DateTimeField(
+        auto_now=True
+    )
+
+    def __str__(self):
+        return f'{self.customer.username} - {self.tailor_service.garment.name}'

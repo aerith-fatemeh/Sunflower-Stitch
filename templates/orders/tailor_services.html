@@ -1,0 +1,82 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>خدمات من</title>
+</head>
+<body>
+
+    <main>
+        <h1>خدمات من</h1>
+
+        <a href="{% url 'create_tailor_service' %}">
+            ثبت خدمت جدید
+        </a>
+
+        {% if services %}
+            {% for service in services %}
+                <section>
+                    <h2>{{ service.garment.name }}</h2>
+
+                    <p>
+                        قیمت پایه:
+                        {{ service.base_price }} تومان
+                    </p>
+
+                    <p>
+                        زمان تقریبی:
+                        {{ service.estimated_days }} روز
+                    </p>
+
+                    <p>پارچه‌های قابل استفاده:</p>
+
+                    <ul>
+                        {% for fabric in service.fabrics.all %}
+                            <li>{{ fabric.name }}</li>
+                        {% empty %}
+                            <li>پارچه‌ای ثبت نشده است.</li>
+                        {% endfor %}
+                    </ul>
+
+                    <p>
+                        روش تهیه پارچه:
+                        {{ service.get_fabric_supply_method_display }}
+                    </p>
+
+                    <p>
+                        وضعیت:
+                        {% if service.is_active %}
+                            فعال
+                        {% else %}
+                            غیرفعال
+                        {% endif %}
+                    </p>
+                    <a href="{% url 'edit_tailor_service' service.pk %}">
+                        ویرایش خدمت
+                    </a>
+                    <form method="post" action="{% url 'toggle_tailor_service' service.pk %}">
+                        {% csrf_token %}
+                        {% if service.is_active %}
+                            <button type="submit">
+                                غیرفعال کردن خدمت
+                            </button>
+                        {% else %}
+                            <button type="submit">
+                                فعال کردن خدمت
+                            </button>
+                        {% endif %}
+                    </form>
+                </section>
+                <hr>
+            {% endfor %}
+        {% else %}
+            <p>هنوز خدمتی ثبت نکرده‌اید.</p>
+        {% endif %}
+        
+    </main>
+
+</body>
+</html>
+```

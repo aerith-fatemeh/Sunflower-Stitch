@@ -1,0 +1,36 @@
+```html
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ویرایش خدمت</title>
+</head>
+<body>
+
+    <main>
+        <h1>ویرایش خدمت</h1>
+
+        <p>
+            مدل لباس:
+            {{ service.garment.name }}
+        </p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_div }}
+
+            <button type="submit">
+                ذخیره تغییرات
+            </button>
+        </form>
+
+        <a href="{% url 'tailor_services' %}">
+            بازگشت به خدمات من
+        </a>
+    </main>
+
+</body>
+</html>
+```

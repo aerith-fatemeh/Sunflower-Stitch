@@ -1,0 +1,199 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آفتاب گردون</title>
+    <link rel="icon" href="{% static 'icon/icon.webp' %}" type="image/webp">
+    <link rel="stylesheet" href="{% static 'css/pages/header_footer.css' %}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/pages/home.css' %}">
+</head>
+<body>
+<!-- start of header -->
+<header class="site-header">
+    <div class="container navbar">
+        <a href="home.html" class="brand">
+            <img src="{% static 'icon/sunflowe-logo.webp' %}" alt="لوگوی سایت" width="55px">
+            <span class="brand-text"><strong>آفتابگردون</strong><small>هنر دوخت، به رنگ آفتاب</small></span>
+        </a>
+        <nav class="menu-nav">
+            <ul class="nav-list">
+                <li><a href="home.html" class="nav-link active">خانه</a></li>
+                <li><a href="skills.html" class="nav-link">حرفه و فن</a></li>
+                <li><a href="pattern_page.html" class="nav-link">الگوی آماده</a></li>
+                <li><a href="tailor-dashboard.html" class="nav-link">پنل کاربری</a></li>
+            </ul>
+        </nav>
+        <a href="{% url 'register' %}" class="button-header">الان ثبت نام کن!</a>
+    </div>
+</header>
+<!-- end of header -->
+
+<main>
+    <!-- Hero: تصویر اصلی بدون تغییر حفظ شده است -->
+    <section class="home-hero" aria-label="معرفی آفتابگردون">
+        <img class="hero-img" src="{% static 'image/hero-img.webp' %}" alt="به دنیای آفتابگردون خوش آمدید؛ دنیای هنر دوخت و دوز">
+    </section>
+
+    <!-- معرفی کوتاه سایت -->
+    <section class="welcome-section">
+        <div class="welcome-inner">
+            <span class="section-eyebrow">WELCOME TO SUNFLOWER STITCH</span>
+            <h1>هر دوخت، شروع یک زیبایی تازه است.</h1>
+            <p>
+                در آفتابگردون، دنیای خیاطی را ساده‌تر و دلنشین‌تر تجربه کن؛
+                از آشنایی با پارچه‌ها و تکنیک‌های دوخت گرفته تا پیدا کردن مدل لباس
+                و ارتباط با خیاط‌های ماهر.
+            </p>
+            <a class="welcome-button" href="pattern_page.html">
+                دیدن مدل‌های لباس
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+        </div>
+        <span class="welcome-flower welcome-flower-one" aria-hidden="true">✿</span>
+        <span class="welcome-flower welcome-flower-two" aria-hidden="true">✽</span>
+    </section>
+
+    <!-- مسیرهای اصلی سایت -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-eyebrow">EXPLORE SUNFLOWER STITCH</span>
+                <h2>از کجا شروع کنیم؟</h2>
+                <p>هر چیزی که برای قدم بعدی در دنیای دوخت نیاز داری، همین‌جاست.</p>
+            </div>
+
+            <div class="features-grid">
+                <a class="feature-card" href="pattern_page.html">
+                    <span class="feature-icon"><i class="fa-solid fa-shirt" aria-hidden="true"></i></span>
+                    <h3>مدل‌های لباس</h3>
+                    <p>مدل‌های متنوع را ببین و برای دوخت لباس دلخواهت ایده بگیر.</p>
+                    <span class="feature-more">مشاهده مدل‌ها <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>
+                </a>
+
+                <a class="feature-card" href="skills.html">
+                    <span class="feature-icon"><i class="fa-solid fa-scissors" aria-hidden="true"></i></span>
+                    <h3>حرفه و فن</h3>
+                    <p>با نکته‌ها، آموزش‌ها و فوت‌وفن‌های خیاطی آشناتر شو.</p>
+                    <span class="feature-more">رفتن به آموزش‌ها <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>
+                </a>
+
+                <a class="feature-card" href="tailor-dashboard.html">
+                    <span class="feature-icon"><i class="fa-solid fa-ruler-combined" aria-hidden="true"></i></span>
+                    <h3>ارتباط با خیاط‌ها</h3>
+                    <p>برای سپردن دوخت لباس، مسیر آشنایی با خدمات خیاط‌ها را دنبال کن.</p>
+                    <span class="feature-more">ورود به پنل خیاط <i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- بخش مطالب و آموزش‌ها -->
+    <section class="articles-section">
+        <div class="container">
+            <div class="article-section-heade">
+                <div>
+                    <span class="section-eyebrow">SEWING NOTES</span>
+                    <h2>تازه‌های دنیای دوخت و دوز</h2>
+                    <p class="section-description">ایده‌ها و نکته‌هایی برای آشنایی بیشتر با هنر خیاطی</p>
+                </div>
+                <a class="article-section-link" href="skills.html">
+                    همه‌ی فنون رو ببین
+                    <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span>
+                </a>
+            </div>
+
+            <div class="article-div">
+                <article class="article-card">
+                    <div class="article-img">
+                        <a href="skills.html" class="article-link" aria-label="مطالعه راهنمای انتخاب پارچه"></a>
+                        <img src="{% static 'image/sunflower.jpg' %}" alt="گل آفتابگردان با رنگ‌های گرم و طبیعی">
+                        <span class="subject">انتخاب پارچه</span>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-number">01 / راهنمای خیاطی</span>
+                        <h3>پارچه مناسب، اولین قدم یک دوخت خوب</h3>
+                        <p>برای انتخاب پارچه، شناخت جنس و کاربرد آن می‌تواند شروع هوشمندانه‌ای باشد.</p>
+                        <a href="skills.html" class="read-more">مطالعه بیشتر <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-img">
+                        <a href="skills.html" class="article-link" aria-label="مطالعه نکته‌های انتخاب مدل لباس"></a>
+                        <img src="{% static 'image/sunflower.jpg' %}" alt="گل‌های آفتابگردان در نور روز">
+                        <span class="subject">ایده و الهام</span>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-number">02 / ایده‌های دوخت</span>
+                        <h3>چطور مدل لباس دلخواهمان را پیدا کنیم؟</h3>
+                        <p>با توجه به کاربرد لباس و سلیقه‌ات، انتخاب مدل مناسب آسان‌تر می‌شود.</p>
+                        <a href="pattern_page.html" class="read-more">دیدن مدل‌ها <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a>
+                    </div>
+                </article>
+
+                <article class="article-card">
+                    <div class="article-img">
+                        <a href="skills.html" class="article-link" aria-label="مطالعه آشنایی با دنیای آفتابگردون"></a>
+                        <img src="{% static 'image/sunflower.jpg' %}" alt="نمای نزدیک گل آفتابگردان">
+                        <span class="subject">درباره آفتابگردون</span>
+                    </div>
+                    <div class="article-content">
+                        <span class="article-number">03 / همراهی با ما</span>
+                        <h3>اینجا قرار است چه تجربه‌ای داشته باشی؟</h3>
+                        <p>آفتابگردون فضایی برای نزدیک‌تر شدن به هنر دوخت و ارتباط میان مشتری و خیاط است.</p>
+                        <a href="skills.html" class="read-more">بیشتر بدانید <span><i class="fa-solid fa-arrow-left" aria-hidden="true"></i></span></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- معرفی و داستان سایت -->
+    <section class="story-section">
+        <div class="story-decoration" aria-hidden="true">✿</div>
+        <div class="story-content">
+            <span class="section-eyebrow">A LITTLE STORY ABOUT US</span>
+            <h2>آفتابگردون؛ جایی برای شکوفایی هنر دوخت</h2>
+            <p>
+                آفتابگردون با علاقه به هنر خیاطی شکل گرفته؛ فضایی که در آن
+                می‌توان مدل‌های لباس را دید، نکته‌های کاربردی آموخت و راهی برای
+                ارتباط میان مشتری‌ها و خیاط‌ها پیدا کرد. هدف ما این است که تجربه‌ی
+                دوخت و دوز، روشن‌تر، ساده‌تر و خوش‌رنگ‌تر باشد.
+            </p>
+            <a href="skills.html" class="story-link">
+                گشت‌وگذار در دنیای دوخت
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-container">
+        <div class="footer-top">
+            <a href="#" class="footer-logo">
+                <img src="{% static 'icon/sunflowe-logo.webp' %}" alt="لوگوی سایت" width="55px">
+                <span class="brand-text"><strong>آفتابگردون</strong><small>هنر دوخت، به رنگ آفتاب</small></span>
+            </a>
+            <nav class="footer-nav">
+                <a href="skills.html">دسته بندی</a>
+                <a href="skills.html">آموزش خیاطی</a>
+                <a href="#">انتخاب پارچه</a>
+                <a href="#">درباره ما</a>
+            </nav>
+        </div>
+        <div class="footer-bottom">
+            <p>حق کپی رایت محفوظ است</p>
+            <nav class="footer-social">
+                <a href="#" class="social-link"><i class="fa-brands fa-telegram"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-pinterest-p"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-instagram"></i></a>
+            </nav>
+        </div>
+    </div>
+</footer>
+</body>
+</html>
