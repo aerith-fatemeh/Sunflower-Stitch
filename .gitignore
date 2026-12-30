@@ -1,3 +1,18 @@
-db.sqlite3
 pip
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Django
+db.sqlite3
+media/
+
+# Virtual Environment
 django/
+.django/
+
+# IDE
+.vscode/
+.idea/
