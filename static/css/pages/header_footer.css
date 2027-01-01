@@ -59,9 +59,6 @@ a { text-decoration: none; }
     flex-shrink: 0;
 }
 
-/* .brand:hover .brand-icon {
-    باید با کد جاوااسکریپت آیکون گل رو تغییر داد
-} */
 
 .brand-text {
     display: flex;
